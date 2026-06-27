@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DreamX Academy - Transform Your Future</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #06b6d4;
+            --accent: #f59e0b;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+        }
+        body { font-family: 'Inter', sans-serif; line-height: 1.6; color: var(--dark); }
+        
+        /* Navigation */
+        nav {
+            position: fixed; top: 0; width: 100%;
+            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
+            z-index: 1000; padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        .nav-container {
+            max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo {
+            font-size: 2rem; font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 600; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+        .user-menu { display: flex; gap: 1rem; align-items: center; }
+        .btn-login {
+            padding: 0.5rem 1.5rem; background: var(--primary); color: white;
+            border: none; border-radius: 25px; cursor: pointer; font-weight: 600;
+        }
+        
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary-dark) 100%);
+            min-height: 90vh; display: flex; align-items: center;
+            position: relative; overflow: hidden;
+        }
+        .hero-container {
+            max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+        }
+        .hero-content h1 { font-size: 3.5rem; color: white; margin-bottom: 1.5rem; line-height: 1.2; }
+        .hero-content h1 span { color: var(--secondary); }
+        .hero-content p { font-size: 1.25rem; color: rgba(255,255,255,0.9); margin-bottom: 2rem; }
+        .cta-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn {
+            padding: 1rem 2rem; border: none; border-radius: 50px;
+            font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.3s;
+            text-decoration: none; display: inline-block;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #f97316);
+            color: white; box-shadow: 0 10px 30px rgba(245, 158, 11, 0.3);
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(245, 158, 11, 0.4); }
+        .btn-secondary { background: transparent; color: white; border: 2px solid white; }
+        .btn-secondary:hover { background: white; color: var(--primary-dark); }
+        
+        /* Sections */
+        section { padding: 5rem 0; }
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-header h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+        .section-header p { font-size: 1.2rem; color: var(--gray); max-width: 600px; margin: 0 auto; }
+        
+        /* Courses Grid */
+        .courses-grid {
+            max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;
+        }
+        .course-card {
+            background: white; border-radius: 20px; overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1); transition: all 0.3s;
+            border: 1px solid #e2e8f0;
+        }
+        .course-card:hover { transform: translateY(-10px); box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
+        .course-image {
+            height: 200px; display: flex; align-items: center; justify-content: center;
+            font-size: 4rem; color: white;
+        }
+        .course-content { padding: 2rem; }
+        .course-content h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+        .course-content p { color: var(--gray); margin-bottom: 1.5rem; }
+        .price-tag {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white; padding: 1rem; border-radius: 10px; text-align: center; margin-bottom: 1rem;
+        }
+        .price-tag .usd { font-size: 2rem; font-weight: 800; }
+        .price-tag .etb { font-size: 1.2rem; opacity: 0.9; }
+        .course-features { list-style: none; margin-bottom: 1.5rem; }
+        .course-features li { padding: 0.5rem 0; color: var(--gray); }
+        .course-features li i { color: var(--secondary); margin-right: 0.5rem; }
+        
+        /* Free Training */
+        .free-training { background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); }
+        .training-grid {
+            max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem;
+        }
+        .training-card {
+            background: white; border-radius: 20px; padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08); transition: all 0.3s;
+            position: relative; overflow: hidden;
+        }
+        .training-card::before {
+            content: 'FREE'; position: absolute; top: 20px; right: -35px;
+            background: var(--accent); color: white; padding: 0.5rem 3rem;
+            transform: rotate(45deg); font-weight: 800; font-size: 0.9rem;
+        }
+        .training-icon {
+            width: 70px; height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 15px; display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; color: white; margin-bottom: 1.5rem;
+        }
+        
+        /* Footer */
+        footer { background: var(--dark); color: white; padding: 4rem 0 2rem; }
+        .footer-container {
+            max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem;
+        }
+        .footer-section h3 { margin-bottom: 1.5rem; color: var(--secondary); }
+        .footer-section p, .footer-section a {
+            color: rgba(255,255,255,0.8); text-decoration: none; line-height: 2;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7); z-index: 2000; align-items: center; justify-content: center;
+        }
+        .modal.active { display: flex; }
+        .modal-content {
+            background: white; padding: 3rem; border-radius: 20px;
+            max-width: 500px; width: 90%; max-height: 90vh; overflow-y: auto;
+        }
+        .modal-content h2 { margin-bottom: 2rem; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+        .form-group input {
+            width: 100%; padding: 0.8rem; border: 2px solid #e2e8f0;
+            border-radius: 10px; font-size: 1rem;
+        }
+        .form-group input:focus { outline: none; border-color: var(--primary); }
+        .close-modal {
+            position: absolute; top: 1rem; right: 1.5rem;
+            font-size: 2rem; cursor: pointer; color: var(--gray);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-container { grid-template-columns: 1fr; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">DreamX Academy</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#courses">Tech Courses</a></li>
+                <li><a href="#free-training">Free Training</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="user-menu">
+                <button class="btn-login" onclick="openLoginModal()">Login</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Master the <span>Future</span> of Technology</h1>
+                <p>Join DreamX Academy and transform your career with cutting-edge tech courses and free personal development training.</p>
+                <div class="cta-buttons">
+                    <a href="#courses" class="btn btn-primary">Explore Courses</a>
+                    <a href="#free-training" class="btn btn-secondary">Free Training</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Courses Section -->
+    <section id="courses">
+        <div class="section-header">
+            <h2>Technology Courses</h2>
+            <p>Master in-demand tech skills with our comprehensive courses</p>
+        </div>
+        <div class="courses-grid" id="techCoursesGrid"></div>
+    </section>
+
+    <!-- Free Training Section -->
+    <section class="free-training" id="free-training">
+        <div class="section-header">
+            <h2>DreamX Growth Academy</h2>
+            <p>Free professional development courses to accelerate your growth</p>
+        </div>
+        <div class="training-grid" id="freeTrainingGrid"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>DreamX Academy</h3>
+                <p>Empowering the next generation of tech leaders.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Addis Ababa, Ethiopia</p>
+                <p><i class="fas fa-phone"></i> +251 911 234 567</p>
+                <p><i class="fas fa-envelope"></i> info@dreamxacademy.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <p>Subscribe for updates</p>
+                <form onsubmit="subscribeNewsletter(event)">
+                    <input type="email" id="newsletterEmail" placeholder="Your email" required>
+                    <button type="submit" class="btn btn-primary" style="margin-top: 0.5rem;">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content" style="position: relative;">
+            <span class="close-modal" onclick="closeLoginModal()">&times;</span>
+            <h2>Login to DreamX Academy</h2>
+            <form onsubmit="loginUser(event)">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                <p style="text-align: center; margin-top: 1rem; color: var(--gray);">
+                    Don't have an account? <a href="#" onclick="openRegisterModal()" style="color: var(--primary);">Register</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content" style="position: relative;">
+            <span class="close-modal" onclick="closeRegisterModal()">&times;</span>
+            <h2>Register for DreamX Academy</h2>
+            <form onsubmit="registerUser(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="tel" id="registerPhone">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="registerPassword" required minlength="6">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Register</button>
+                <p style="text-align: center; margin-top: 1rem; color: var(--gray);">
+                    Already have an account? <a href="#" onclick="openLoginModal()" style="color: var(--primary);">Login</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+
+        // ============ API HELPER ============
+        async function apiCall(endpoint, options = {}) {
+            const token = localStorage.getItem('dreamx_token');
+            const config = {
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...(token && { 'Authorization': `Bearer ${token}` }),
+                    ...options.headers
+                },
+                ...options
+            };
+            
+            const response = await fetch(`${API_URL}${endpoint}`, config);
+            const data = await response.json();
+            
+            if (!response.ok) {
+                throw new Error(data.message || 'Something went wrong');
+            }
+            return data;
+        }
+
+        // ============ LOAD COURSES ============
+        async function loadCourses() {
+            try {
+                const data = await apiCall('/courses');
+                
+                const techCourses = data.data.filter(c => c.category === 'technology');
+                const freeCourses = data.data.filter(c => c.category === 'free-training');
+                
+                renderTechCourses(techCourses);
+                renderFreeCourses(freeCourses);
+            } catch (error) {
+                console.error('Error loading courses:', error);
+            }
+        }
+
+        function renderTechCourses(courses) {
+            const grid = document.getElementById('techCoursesGrid');
+            grid.innerHTML = courses.map(course => `
+                <div class="course-card">
+                    <div class="course-image" style="background: ${course.gradient};">
+                        <i class="${course.icon}"></i>
+                    </div>
+                    <div class="course-content">
+                        <h3>${course.title}</h3>
+                        <p>${course.description}</p>
+                        <div class="price-tag" style="background: ${course.gradient};">
+                            <div class="usd">$${course.priceUSD}</div>
+                            <div class="etb">~${course.priceETB.toLocaleString()} ETB</div>
+                        </div>
+                        <ul class="course-features">
+                            ${course.features.map(f => `<li><i class="fas fa-check"></i> ${f}</li>`).join('')}
+                        </ul>
+                        <button onclick="enrollCourse('${course._id}')" class="btn btn-primary" style="width: 100%;">Enroll Now</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderFreeCourses(courses) {
+            const grid = document.getElementById('freeTrainingGrid');
+            grid.innerHTML = courses.map(course => `
+                <div class="training-card">
+                    <div class="training-icon" style="background: ${course.gradient};">
+                        <i class="${course.icon}"></i>
+                    </div>
+                    <h3>${course.title}</h3>
+                    <p>${course.description}</p>
+                    <div style="display: flex; gap: 1rem; color: var(--gray); font-size: 0.9rem; margin-bottom: 1rem;">
+                        <span><i class="fas fa-clock"></i> ${course.duration}</span>
+                        <span><i class="fas fa-signal"></i> ${course.level}</span>
+                    </div>
+                    <button onclick="enrollCourse('${course._id}')" class="btn btn-primary" style="width: 100%;">Enroll Free</button>
+                </div>
+            `).join('');
+        }
+
+        // ============ AUTHENTICATION ============
+        function openLoginModal() {
+            document.getElementById('loginModal').classList.add('active');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('active');
+        }
+
+        function openRegisterModal() {
+            closeLoginModal();
+            document.getElementById('registerModal').classList.add('active');
+        }
+
+        function closeRegisterModal() {
+            document.getElementById('registerModal').classList.remove('active');
+        }
+
+        async function loginUser(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            try {
+                const data = await apiCall('/auth/login', {
+                    method: 'POST',
+                    body: JSON.stringify({ email, password })
+                });
+                
+                localStorage.setItem('dreamx_token', data.token);
+                localStorage.setItem('dreamx_user', JSON.stringify(data.user));
+                
+                alert('Login successful!');
+                closeLoginModal();
+                updateUserMenu();
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        async function registerUser(event) {
+            event.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const phone = document.getElementById('registerPhone').value;
+            const password = document.getElementById('registerPassword').value;
+            
+            try {
+                const data = await apiCall('/auth/register', {
+                    method: 'POST',
+                    body: JSON.stringify({ name, email, phone, password })
+                });
+                
+                localStorage.setItem('dreamx_token', data.token);
+                localStorage.setItem('dreamx_user', JSON.stringify(data.user));
+                
+                alert('Registration successful!');
+                closeRegisterModal();
+                updateUserMenu();
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        function updateUserMenu() {
+            const user = JSON.parse(localStorage.getItem('dreamx_user') || 'null');
+            const userMenu = document.querySelector('.user-menu');
+            
+            if (user) {
+                userMenu.innerHTML = `
+                    <span style="font-weight: 600;">Hi, ${user.name}</span>
+                    <button class="btn-login" onclick="logout()">Logout</button>
+                `;
+            } else {
+                userMenu.innerHTML = `<button class="btn-login" onclick="openLoginModal()">Login</button>`;
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('dreamx_token');
+            localStorage.removeItem('dreamx_user');
+            updateUserMenu();
+            alert('Logged out successfully!');
+        }
+
+        // ============ ENROLLMENT ============
+        async function enrollCourse(courseId) {
+            const token = localStorage.getItem('dreamx_token');
+            if (!token) {
+                alert('Please login to enroll');
+                openLoginModal();
+                return;
+            }
+            
+            try {
+                const data = await apiCall('/enrollments', {
+                    method: 'POST',
+                    body: JSON.stringify({ courseId, paymentMethod: 'card', currency: 'USD' })
+                });
+                alert(data.message);
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        // ============ NEWSLETTER ============
+        async function subscribeNewsletter(event) {
+            event.preventDefault();
+            const email = document.getElementById('newsletterEmail').value;
+            
+            try {
+                const data = await apiCall('/newsletter/subscribe', {
+                    method: 'POST',
+                    body: JSON.stringify({ email })
+                });
+                alert(data.message);
+                document.getElementById('newsletterEmail').value = '';
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        // ============ INIT ============
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCourses();
+            updateUserMenu();
+        });
+    </script>
+</body>
+</html>
